@@ -1,22 +1,27 @@
-<h1>New User</h1>
-
+<!-- app/views/users/new.html.erb -->
+<%#
 <form action="/users" method="post" accept-charset="UTF-8" data-turbo="false">
-  <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
-  
+  ...
+</form>
+%>
+
+<%= form_with model: @user do |form| %>
   <div>
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="user[username]">
-  </div>
-  
-  <div>
-    <label for="email">Email:</label>
-    <input type="email" id="email" name="user[email]"> 
+    <%= form.label :username, "Your user name here" %>
+    <%= form.text_field :username, value: "default_user" %>
   </div>
 
-<div>
-  <label for="password">Password:</label>
-  <input type="password" id="password" name="user[password]">
-</div>
-  
-  <input type="submit" value="Submit Form">
-</form>
+  <div>
+    <%= form.label :email %>
+    <%= form.email_field :email, placeholder: "example@example.com" %>
+  </div>
+
+  <div>
+    <%= form.label :password %>
+    <%= form.password_field :password %>
+  </div>
+
+  <div>
+    <%= form.submit "Create User" %>
+  </div>
+<% end %>
