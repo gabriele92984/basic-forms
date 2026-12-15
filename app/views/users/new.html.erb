@@ -1,2 +1,22 @@
-<h1>Users#new</h1>
-<p>Find me in app/views/users/new.html.erb</p>
+<h1>New User</h1>
+
+<form action="/users" method="post" accept-charset="UTF-8" data-turbo="false">
+  <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+  
+  <div>
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username">
+  </div>
+  
+  <div>
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">    
+  </div>
+
+<div>
+  <label for="password">Password:</label>
+  <input type="password" id="password" name="password">
+</div>
+  
+  <input type="submit" value="Submit Form">
+</form>
